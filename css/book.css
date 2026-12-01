@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Iansui&display=swap');
+
+/* =================================
+   s06 經營理念 / 書店介紹
+================================= */
+
+.about-book-section {
+    background-color: #f6f3eb;
+    padding: 70px 0;
+}
+
+/* 左側圖片區 */
+.about-book-image {
+    width: 100%;
+    height: 480px;
+    overflow: hidden;
+    border-radius: 0 15px 15px 0;
+}
+
+/* 圖片大小調整 */
+.about-book-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+/* 滑鼠移入圖片效果 */
+.about-book-image:hover img {
+    transform: scale(1.05);
+}
+
+/* 右側文字 */
+.about-book-content {
+    padding: 40px 10% 40px 12%;
+    color: #354c3b;
+}
+
+/* 小標題 */
+.about-book-content .eyebrow {
+    color: #a17b43;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+/* 主標題 */
+.about-book-content h2 {
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: #294b38;
+}
+
+/* 圖示 */
+.about-book-icon {
+    font-size: 38px;
+    color: #b58b4b;
+    margin-bottom: 15px;
+}
+
+/* 介紹副標題 */
+.about-book-content h4 {
+    font-size: 21px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+/* 介紹內文 */
+.about-book-content p {
+    font-size: 16px;
+    line-height: 2;
+    color: #666;
+    letter-spacing: 1px;
+}
+
+/* 按鈕 */
+.about-book-btn {
+    margin-top: 15px;
+    padding: 12px 25px;
+
+    background-color: #496b50;
+    color: white;
+
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.about-book-btn:hover {
+    background-color: #b58b4b;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* =================================
+   RWD 平板與手機
+================================= */
+
+@media (max-width: 767px) {
+
+    .about-book-section {
+        padding: 35px 0;
+    }
+
+    .about-book-image {
+        height: 300px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+    }
+
+    .about-book-content {
+        padding: 25px 20px;
+    }
+
+    .about-book-content h2 {
+        font-size: 32px;
+    }
+
+    .about-book-content h4 {
+        font-size: 18px;
+    }
+
+}

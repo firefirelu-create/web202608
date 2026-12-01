@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPA練習 - XX補習班官方網站</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/myall.css">
+    <style>
+        /* 背景漸層遮罩 */
+        .carousel-mask {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    rgba(8, 18, 36, 0.95) 0%,
+                    rgba(8, 18, 36, 0.80) 30%,
+                    rgba(8, 18, 36, 0.35) 65%,
+                    rgba(8, 18, 36, 0.05) 100%);
+        }
+
+        /* Caption 左側垂直置中 */
+        .carousel-caption.banner-caption {
+            position: absolute;
+            top: 50%;
+            left: 12%;
+            right: auto;
+            bottom: auto;
+            transform: translateY(-50%);
+            width: 50%;
+            text-align: left;
+            padding: 30px 0;
+        }
+
+        /* 招生標籤 */
+        .banner-subtitle {
+            display: inline-block;
+            background-color: rgba(255, 193, 7, 0.12);
+            border: 1px solid #ffc107;
+            color: #ffc107;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* 招生主標題 */
+        .banner-title {
+            font-size: clamp(40px, 5vw, 76px);
+            font-weight: 900;
+            line-height: 1.3;
+            letter-spacing: 3px;
+            color: #ffffff;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 主標題強調文字 */
+        .banner-title span {
+            color: #ffc107;
+        }
+
+        /* 招生文案 */
+        .banner-description {
+            max-width: 600px;
+            font-size: 20px;
+            line-height: 1.9;
+            letter-spacing: 1px;
+            color: #dce4ef;
+        }
+
+        /* 主要按鈕 */
+        .banner-btn-primary {
+            background-color: #ffc107;
+            color: #081224;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .banner-btn-primary:hover {
+            background-color: #ffda65;
+            color: #081224;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255, 193, 7, 0.35);
+        }
+
+        /* 外框按鈕 */
+        .banner-btn-outline {
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .banner-btn-outline:hover {
+            background-color: #ffffff;
+            color: #081224;
+            transform: translateY(-3px);
+        }
+
+        /* RWD 響應式排版 */
+        @media screen and (max-width: 768px) {
+
+            .carousel-caption.banner-caption {
+                left: 12%;
+                width: 76%;
+            }
+
+            .banner-title {
+                font-size: 36px;
+                letter-spacing: 1px;
+            }
+
+            .banner-description {
+                font-size: 16px;
+            }
+
+            .banner-subtitle {
+                font-size: 14px;
+            }
+
+            .carousel-mask {
+                background: rgba(8, 18, 36, 0.78);
+            }
+
+            .banner-btn-primary,
+            .banner-btn-outline {
+                font-size: 16px;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- s01 社群連結 -->
+    <section id="s01" class="bg-secondary py-2">
+        <div class="container">
+            <div class="text-end">
+                <i class="fa-brands fa-square-facebook text-primary fa-2x"></i>
+                <i class="fa-brands fa-square-x-twitter fa-2x"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- s02 選單 navbar -->
+    <section id="s02" class="bg-dark">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">
+                        <i class="fa-solid fa-graduation-cap fa-2x text-warning"></i>
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#">
+                                    <i class="fa-solid fa-chalkboard-user text-primary"></i>首頁
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">
+                                    <i class="fa-solid fa-user-graduate text-primary"></i>關於我們
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">課程介紹</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">師資教紹</a>
+                            </li>
+                        </ul>
+                        <div>
+                            <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#registerModal"><i
+                                    class="fa-solid fa-user-plus"></i>註冊</button>
+                            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#loginModal"><i
+                                    class="fa-solid fa-right-to-bracket"></i>登入</button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </section>
+
+
+    <!-- registerModal -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
+        data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header text-bg-warning">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">會員註冊</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">帳號</label>
+                                <input type="text" class="form-control" name="" id="username">
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">密碼</label>
+                                <input type="password" class="form-control" name="" id="password">
+                            </div>
+                            <div class="mb-3">
+                                <label for="retype-password" class="form-label">確認密碼</label>
+                                <input type="password" class="form-control" name="" id="retype-password">
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" name="" id="email">
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="h2">會員守則</div>
+
+                            <p>一、會員註冊與帳號管理：會員應提供正確且完整的個人資料進行註冊，並妥善保管個人帳號及密碼。若發現帳號遭他人冒用或有任何異常情形，應立即通知本補習班處理。</p>
+
+                            <p>二、個人資料保護：本補習班重視會員個人資料與隱私權，僅於課程服務、會員管理、活動通知及相關業務所需範圍內蒐集、處理及利用個人資料，並依相關法令規定辦理。</p>
+
+                            <p>三、會員使用規範：會員不得利用本網站從事任何違法行為、散布不實資訊、惡意攻擊系統或侵害他人權益之行為。如有違反情形，本補習班得視情節暫停或終止會員使用權限。</p>
+
+                            <p>四、課程與服務說明：本網站所提供之課程資訊、招生公告、活動內容及相關服務，均以補習班最新公告為準。如有課程異動、時間調整或其他相關變更，本補習班將適時公告或通知會員。</p>
+
+                            <p>五、條款修改與同意：本補習班保留修改會員守則及網站服務內容之權利，修改後將公告於網站。會員於註冊或持續使用本網站服務前，應詳閱並了解相關條款。如有疑問，歡迎透過官方聯絡管道洽詢。
+                            </p>
+                            <div class="form-check form-switch">
+                                <input type="checkbox" name="" id="" class="form-check-input">
+                                <label for="" class="form-check-label">不同意</label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer d-flex">
+                    <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
+                        data-bs-target="#loginModal">已有帳號，登入去。</a>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary">確認送出</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- loginModal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
+        data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header text-bg-success">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">會員登入</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">帳號</label>
+                        <input type="text" class="form-control" name="" id="username">
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">密碼</label>
+                        <input type="password" class="form-control" name="" id="password">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
+                        data-bs-target="#registerModal">還沒有帳號，註冊新帳號。</a>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary">確認送出</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- s03 carousel 幻燈片效果 -->
+    <section id="s03">
+        <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="false">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item bg-img active"
+                    style="background-image: url(images/ch9-SPA05.avif); height: 88vh;">
+                    <div class="carousel-mask"></div>
+                    <div class="carousel-caption banner-caption">
+                        <div class="banner-subtitle mb-3">
+                            <i class="fa-solid fa-graduation-cap me-2"></i>
+                            2026 全新課程｜熱烈招生中
+                        </div>
+                        <h2 class="banner-title mb-4">
+                            掌握數位科技<br>
+                            <span>開創未來職涯</span>
+                        </h2>
+                        <p class="banner-description mb-4">
+                            從零基礎到專業實戰，完整學習生成式 AI、
+                            全端程式設計、網頁開發與數位應用技術。
+                            透過專業師資引導與實務專案訓練，
+                            培養企業所需的核心技能，
+                            讓學習成為改變未來的起點。
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <button class="btn banner-btn-primary" data-bs-toggle="modal"
+                                data-bs-target="#registerModal">
+                                <i class="fa-solid fa-user-plus me-2"></i>
+                                立即加入會員
+                            </button>
+                            <a href="#" class="btn banner-btn-outline">
+                                探索熱門課程
+                                <i class="fa-solid fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item bg-img" style="background-image: url(images/ch9-SPA04.avif); height: 88vh;">
+                    <div class="carousel-caption d-none d-md-block" style="background-color: rgba(0, 0, 0, 0.36);">
+                        <h5>這是一個招生廣告標題02</h5>
+                        <p>廣告內文100字</p>
+                    </div>
+                </div>
+                <div class="carousel-item bg-img" style="background-image: url(images/ch9-SPA03.avif); height: 88vh;">
+                    <div class="carousel-caption d-none d-md-block" style="background-color: rgba(0, 0, 0, 0.36);">
+                        <h5>這是一個招生廣告標題03</h5>
+                        <p>廣告內文100字</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- s04 counterup 計數器 -->
+    <section id="s04">
+        <div class="row">
+            <div class="col-md-4 bg-img" style="background-image: url(images/ch9-SPA08.avif);"></div>
+            <div class="col-md-8">
+                <div class="h1">西元2020年<span class="text-success display-4 fw-bold">台中第一家</span></div>
+                <div class="h1">專業補習班...</div>
+                <p>豐功偉業的敘述</p>
+                <p>豐功偉業的敘述</p>
+                <p>豐功偉業的敘述</p>
+                <p>豐功偉業的敘述</p>
+                <div class="row">
+                    <div class="col-sm-6 col-md-3">
+                        <div class="h2">第一志願</div>
+                        <div class="h1 text-danger fw-900">50 <span class="h2">/位</span> </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <div class="h2">第一志願</div>
+                        <div class="h1 text-danger fw-900">50 <span class="h2">/位</span> </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <div class="h2">第一志願</div>
+                        <div class="h1 text-danger fw-900">50 <span class="h2">/位</span> </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <div class="h2">第一志願</div>
+                        <div class="h1 text-danger fw-900">50 <span class="h2">/位</span> </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

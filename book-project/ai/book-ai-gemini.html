@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>daily.book 日常書屋 | ally'app專題報告</title>
+    <!-- Bootstrap 5.2.3 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+    <!-- Font Awesome 6 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Bootstrap Icons 圖示 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* 基礎柔和配色，適合初學者閱讀與修改 */
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            font-family: "Microsoft JhengHei", sans-serif;
+        }
+
+        /* s03 主視覺區塊 */
+        .hero-section {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%);
+            padding: 60px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* 書籍卡片微幅懸浮效果 */
+        .book-card {
+            transition: transform 0.2s;
+            border: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .book-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* s06 追劇人生區塊 */
+        .binge-section {
+            background-color: #1e293b;
+            color: #f8fafc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== HEADER 頁首與導覽列 ==================== -->
+    <header>
+        <!-- s01 社群連結 -->
+        <section id="s01" class="bg-white border-bottom py-2">
+            <div class="container d-flex justify-content-between align-items-center small text-muted">
+                <span><i class="bi bi-book-half me-1 text-primary"></i>日常讀書會・每週一書</span>
+                <a href="https://www.facebook.com" target="_blank" class="text-decoration-none text-primary" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook fa-lg me-1"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- s02 導覽列 nav -->
+        <section id="s02">
+            <nav class="navbar navbar-expand-lg navbar-light bg-info bg-opacity-25 shadow-sm">
+                <div class="container">
+                    <!-- 品牌名稱 -->
+                    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+                        <i class="bi bi-journal-bookmark-fill fs-4 text-primary"></i>
+                        <span>daily.book 日常書屋</span>
+                    </a>
+
+                    <!-- 手機版漢堡選單按鈕 -->
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <!-- 導覽項目 -->
+                    <div class="collapse navbar-collapse" id="mainNav">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link active fw-bold" href="#">首頁</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#books">ally' 書架 <span class="badge bg-secondary">Php / Google Sheets</span></a>
+                            </li>
+                            <!-- 與世界同步 下拉選單 -->
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    與世界同步
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#books">諾貝爾文學獎</a></li>
+                                    <li><a class="dropdown-item" href="#books">布克獎</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="#books">青春愛讀書</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#binge">音樂心旅行</a>
+                            </li>
+                        </ul>
+
+                        <!-- 讀書會：入會 / 登入 按鈕 -->
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#joinModal">
+                                <i class="fa-solid fa-user-plus me-1"></i>讀書會入會
+                            </button>
+                            <button type="button" class="btn btn-outline-dark btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal">
+                                <i class="fa-solid fa-right-to-bracket me-1"></i>登入
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </section>
+    </header>
+
+    <!-- ==================== MAIN 主內容區 ==================== -->
+    <main>
+        <!-- s03 主視覺（本月選書 & 說書人簡介） -->
+        <section id="s03" class="hero-section">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <!-- 左側：主視覺與本月選書 -->
+                    <div class="col-lg-7">
+                        <p class="text-primary fw-bold mb-2"><i class="bi bi-book-fill me-1"></i>一輩子書心平安</p>
+                        <h1 class="display-5 fw-bold mb-3">書中如故</h1>
+                        <p class="lead text-muted mb-4">ally'書辰大海，anytime,anywher</p>
+                        <a class="btn btn-success btn-lg" href="#books">
+                            本月選書 <i class="bi bi-arrow-down ms-1"></i>
+                        </a>
+                    </div>
+
+                    <!-- 右側：說書人簡介 -->
+                    <div class="col-lg-5">
+                        <div class="card border-0 shadow-sm p-4 bg-white">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-chat-heart-fill fs-2 text-danger me-3"></i>
+                                <div>
+                                    <h5 class="mb-0 fw-bold">說書人簡介・ally</h5>
+                                    <small class="text-muted">閱讀，同道</small>
+                                </div>
+                            </div>
+                            <p class="text-muted mb-0">
+                                大學之道，在明明德，在新民，在止於至善。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- s04 書籍清單 & s05 書籍類別 -->
+        <section id="books" class="py-5">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold">讀書會選書</h2>
+                    <p class="text-muted" id="searchHint">目前共有 8 本選書</p>
+                </div>
+
+                <!-- 搜尋書名 + s05 書籍類別篩選按鈕 -->
+                <div class="row justify-content-center mb-4 g-3">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                            <input type="search" id="bookSearch" class="form-control" placeholder="搜尋書名，例如：撒哈拉的故事">
+                        </div>
+                    </div>
+                    <!-- s05 書籍類別：人生哲學 / 情境小說 -->
+                    <div class="col-md-auto d-flex gap-2 justify-content-center" id="s05">
+                        <button type="button" class="btn btn-dark category-btn active" data-category="全部">全部書籍</button>
+                        <button type="button" class="btn btn-outline-dark category-btn" data-category="人生哲學">人生哲學</button>
+                        <button type="button" class="btn btn-outline-dark category-btn" data-category="情境小說">情境小說</button>
+                    </div>
+                </div>
+
+                <!-- 書籍卡片顯示區（由下方 JS 自動產生 8 本書） -->
+                <div class="row g-4" id="bookList"></div>
+
+                <!-- 查無資料提示 -->
+                <p class="text-center text-muted mt-4 d-none" id="noResult">找不到符合的書籍，請試試其他關鍵字或類別。</p>
+            </div>
+        </section>
+
+        <!-- s06 追劇人生 binge-watching（跳出框架的眼球） -->
+        <section id="binge" class="binge-section py-5">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-end mb-4">
+                    <div>
+                        <span class="badge bg-warning text-dark mb-2">追劇人生・binge-watching</span>
+                        <h2 class="fw-bold mb-0"><i class="bi bi-eye me-2"></i>跳出框架的眼球</h2>
+                    </div>
+                    <small class="text-light opacity-75">從文字走向影像的延伸閱讀</small>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card bg-dark text-white border-secondary h-100">
+                            <div class="card-body">
+                                <span class="badge bg-info text-dark mb-2">原著改編影集</span>
+                                <h4 class="card-title">《彼岸之嫁》</h4>
+                                <p class="card-text text-light opacity-75">
+                                    從馬六甲的華人冥婚傳說出發，比較原著小說的細膩心理描寫與影像改編後的奇幻視覺張力。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card bg-dark text-white border-secondary h-100">
+                            <div class="card-body">
+                                <span class="badge bg-success mb-2">人生電影院</span>
+                                <h4 class="card-title">《生命清單》</h4>
+                                <p class="card-text text-light opacity-75">
+                                    當我們跟著主角逐一完成青春時期的夢想清單，銀幕內外的我們也重新審視了自己的生活節奏。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER s07 書店頁尾 ==================== -->
+    <footer id="s07" class="bg-white border-top py-4 mt-5">
+        <div class="container text-center text-muted">
+            <h6 class="fw-bold text-dark mb-1">日常選書店 daily.books</h6>
+            <p class="small mb-2">一書一世界：from ally'app專題報告 @ 2027/2/2</p>
+            <a href="https://junlearning.com/bookclub/" target="_blank" class="small text-decoration-none">
+                <i class="bi bi-link-45deg"></i>參考學習：瓦基的職場支援讀書會
+            </a>
+        </div>
+    </footer>
+
+    <!-- ==================== 互動視窗 1：讀書會入會 Modal ==================== -->
+    <div class="modal fade" id="joinModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">加入讀書會</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-4">
+                        <!-- 左側表單 -->
+                        <div class="col-md-6 border-end">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">我的代表書名</label>
+                                <input type="text" class="form-control" id="username" placeholder="書名字數 1~12 字">
+                                <div class="valid-feedback">書名符合規定</div>
+                                <div class="invalid-feedback">請輸入 1~12 個字</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" placeholder="請填入 Email（至少 5 個字）">
+                                <div class="valid-feedback">Email 符合規定</div>
+                                <div class="invalid-feedback">請輸入有效的 Email</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label">密碼</label>
+                                <input type="password" class="form-control" id="password" placeholder="請輸入密碼（6~12 字）">
+                                <div class="valid-feedback">密碼符合規定</div>
+                                <div class="invalid-feedback">密碼需為 6~12 個字</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="re_password" class="form-label">確認密碼</label>
+                                <input type="password" class="form-control" id="re_password" placeholder="請再次輸入密碼">
+                                <div class="valid-feedback">確認密碼一致</div>
+                                <div class="invalid-feedback">兩次輸入的密碼不一致</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label d-block">是否願意接收讀書心得</label>
+                                <div class="form-check form-switch">
+                                    <input type="checkbox" class="form-check-input" id="news_switch">
+                                    <label for="news_switch" class="form-check-label" id="news_label">不願意</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 右側規範 -->
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-3">社群行為規範</h6>
+                            <ol class="small text-muted ps-3 lh-lg">
+                                <li><strong>尊重與友善：</strong>保持禮貌與尊重，禁止暴力威脅、仇恨言論、霸凌或洩漏個資。</li>
+                                <li><strong>禁止商業行為：</strong>不推銷、募資、招攬生意或散發廣告文宣。</li>
+                                <li><strong>守法：</strong>禁止詐騙、假冒他人、垃圾訊息或侵害著作權。</li>
+                                <li><strong>誠實誠意：</strong>不散播誤導性內容，共同維護溫暖的閱讀空間。</li>
+                            </ol>
+                            <!-- 註冊成功後的確認訊息框 -->
+                            <div class="alert alert-success d-none mt-3" id="joinResult"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel_btn" data-bs-dismiss="modal">取消並清空</button>
+                    <button type="button" class="btn btn-primary" id="ok_btn">確認送出</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 互動視窗 2：會員登入 Modal ==================== -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">讀書會登入</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="loginName" class="form-label">我的代表書名</label>
+                        <input type="text" class="form-control" id="loginName" placeholder="請輸入註冊時的代表書名">
+                    </div>
+                    <div class="mb-3">
+                        <label for="loginPwd" class="form-label">密碼</label>
+                        <input type="password" class="form-control" id="loginPwd" placeholder="請輸入密碼">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="alert('登入功能已就緒！')">登入</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ==================== 初學者友善：純原生 JavaScript ==================== -->
+    <script>
+        // 1. 準備 8 本書籍資料陣列
+        const booksData = [
+            { title: "昨日世界：一個歐洲人的回憶", category: "人生哲學", desc: "用盡生命最後的氣力，寫給世界的回憶錄與時代見證。" },
+            { title: "撒哈拉的故事", category: "情境小說", desc: "流浪文學的起點，感受三毛在沙漠中的自由與深情。" },
+            { title: "哲學的慰藉", category: "人生哲學", desc: "透過六位哲學家的智慧，為現代人的日常焦慮尋找出口。" },
+            { title: "彼岸之嫁", category: "情境小說", desc: "融合十九世紀馬六甲風情與奇幻色彩的動人故事。" },
+            { title: "漁港好日", category: "情境小說", desc: "在海風與日常滋味中，體會人與土地之間的溫暖羈絆。" },
+            { title: "在黑暗中相遇", category: "人生哲學", desc: "在靜默與不確定中重新認識自己，找回內在的光亮。" },
+            { title: "生命清單", category: "情境小說", desc: "一份十四歲寫下的夢想清單，帶領女主角重啟人生方向。" },
+            { title: "金剛經", category: "人生哲學", desc: "破除執著與煩惱的經典智慧，練習在無常中保持心安。" }
+        ];
+
+        // 取得網頁元素
+        const bookListEl = document.getElementById("bookList");
+        const searchInput = document.getElementById("bookSearch");
+        const searchHint = document.getElementById("searchHint");
+        const noResult = document.getElementById("noResult");
+        const categoryBtns = document.querySelectorAll(".category-btn");
+
+        let currentCategory = "全部"; // 記錄目前選中的類別
+
+        // 2. 顯示書籍卡片的函式
+        function renderBooks() {
+            const keyword = searchInput.value.trim();
+
+            // 篩選符合「類別」與「書名關鍵字」的書籍
+            const filtered = booksData.filter(function (book) {
+                const matchCategory = (currentCategory === "全部") || (book.category === currentCategory);
+                const matchKeyword = book.title.includes(keyword);
+                return matchCategory && matchKeyword;
+            });
+
+            // 更新提示文字
+            searchHint.textContent = `目前共有 ${filtered.length} 本選書`;
+
+            // 若找不到書，顯示提示並清空列表
+            if (filtered.length === 0) {
+                bookListEl.innerHTML = "";
+                noResult.classList.remove("d-none");
+                return;
+            }
+            noResult.classList.add("d-none");
+
+            // 產生每一本書的 HTML 卡片
+            let html = "";
+            filtered.forEach(function (book) {
+                const badgeColor = book.category === "人生哲學" ? "bg-primary" : "bg-success";
+                html += `
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card book-card h-100 p-3">
+                            <div class="card-body d-flex flex-column">
+                                <span class="badge ${badgeColor} align-self-start mb-2">${book.category}</span>
+                                <h5 class="card-title fw-bold">${book.title}</h5>
+                                <p class="card-text text-muted small flex-grow-1">${book.desc}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            bookListEl.innerHTML = html;
+        }
+
+        // 監聽搜尋框輸入
+        searchInput.addEventListener("input", renderBooks);
+
+        // 監聽 s05 類別按鈕點擊
+        categoryBtns.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                // 切換按鈕外觀
+                categoryBtns.forEach(b => {
+                    b.classList.remove("btn-dark", "active");
+                    b.classList.add("btn-outline-dark");
+                });
+                this.classList.remove("btn-outline-dark");
+                this.classList.add("btn-dark", "active");
+
+                // 更新類別並重新顯示書籍
+                currentCategory = this.dataset.category;
+                renderBooks();
+            });
+        });
+
+        // 網頁載入時先執行一次，顯示全部 8 本書
+        renderBooks();
+
+        // ==================== 3. 入會表單驗證（初學者簡潔版） ====================
+        const username = document.getElementById("username");
+        const email = document.getElementById("email");
+        const password = document.getElementById("password");
+        const rePassword = document.getElementById("re_password");
+        const newsSwitch = document.getElementById("news_switch");
+        const newsLabel = document.getElementById("news_label");
+
+        // 輔助函式：切換 Bootstrap 驗證樣式
+        function setValidState(input, isValid) {
+            if (isValid) {
+                input.classList.remove("is-invalid");
+                input.classList.add("is-valid");
+            } else {
+                input.classList.remove("is-valid");
+                input.classList.add("is-invalid");
+            }
+        }
+
+        username.addEventListener("input", () => {
+            const len = username.value.trim().length;
+            setValidState(username, len >= 1 && len <= 12);
+        });
+
+        email.addEventListener("input", () => {
+            const val = email.value.trim();
+            setValidState(email, val.length >= 5 && val.includes("@"));
+        });
+
+        password.addEventListener("input", () => {
+            const len = password.value.length;
+            setValidState(password, len >= 6 && len <= 12);
+            if (rePassword.value.length > 0) {
+                setValidState(rePassword, rePassword.value === password.value);
+            }
+        });
+
+        rePassword.addEventListener("input", () => {
+            setValidState(rePassword, rePassword.value === password.value && rePassword.value !== "");
+        });
+
+        // 切換是否願意接收心得
+        newsSwitch.addEventListener("change", () => {
+            newsLabel.textContent = newsSwitch.checked ? "願意" : "不願意";
+        });
+
+        // 確認送出按鈕
+        document.getElementById("ok_btn").addEventListener("click", () => {
+            const isAllValid =
+                username.classList.contains("is-valid") &&
+                email.classList.contains("is-valid") &&
+                password.classList.contains("is-valid") &&
+                rePassword.classList.contains("is-valid");
+
+            if (isAllValid) {
+                const resultBox = document.getElementById("joinResult");
+                resultBox.classList.remove("d-none");
+                resultBox.innerHTML = `
+                    <strong><i class="bi bi-check-circle me-1"></i>報名資料已確認！</strong><br>
+                    代表書名：${username.value}<br>
+                    Email：${email.value}<br>
+                    接收心得：${newsSwitch.checked ? "願意" : "不願意"}
+                `;
+            } else {
+                alert("部分欄位尚未填寫正確，請檢查紅色提示框！");
+            }
+        });
+
+        // 取消並清空按鈕
+        document.getElementById("cancel_btn").addEventListener("click", () => {
+            [username, email, password, rePassword].forEach(input => {
+                input.value = "";
+                input.classList.remove("is-valid", "is-invalid");
+            });
+            newsSwitch.checked = false;
+            newsLabel.textContent = "不願意";
+            document.getElementById("joinResult").classList.add("d-none");
+        });
+    </script>
+</body>
+
+</html>
