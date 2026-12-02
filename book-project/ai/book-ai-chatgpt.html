@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>daily.book｜日常書屋</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    :root {
+      --green: #365b48;
+      --deep: #203c30;
+      --cream: #f7f4ec;
+      --sand: #e9e1d1;
+      --ink: #29352e;
+      --muted: #69756d
+    }
+
+    body {
+      background: #fffdf8;
+      color: var(--ink);
+      font-family: "Noto Sans TC", sans-serif;
+      overflow-x: hidden
+    }
+
+    .topline {
+      background: var(--deep);
+      color: #fff;
+      font-size: .9rem;
+      padding: .55rem 0
+    }
+
+    .navbar {
+      background: var(--cream)
+    }
+
+    .navbar-brand {
+      color: var(--deep)
+    }
+
+    .nav-link {
+      color: var(--ink)
+    }
+
+    .nav-link:hover {
+      color: var(--green)
+    }
+
+    .hero {
+      background: linear-gradient(90deg, rgba(22, 43, 32, .78), rgba(22, 43, 32, .28)), url('../image/b-s03-1.jpg') center/cover;
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      color: white
+    }
+
+    .hero-content {
+      padding: 5rem 0
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: .04em
+    }
+
+    .btn-book {
+      background: var(--green);
+      color: #fff;
+      border: 1px solid var(--green)
+    }
+
+    .btn-book:hover {
+      background: var(--deep);
+      color: #fff
+    }
+
+    .section {
+      padding: 4.5rem 0
+    }
+
+    .section-title {
+      color: var(--deep);
+      font-weight: 800
+    }
+
+    .section-kicker {
+      color: #9a7950;
+      letter-spacing: .18em;
+      font-size: .85rem
+    }
+
+    .monthly {
+      background: var(--cream)
+    }
+
+    .monthly-card {
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px #24382a12
+    }
+
+    .monthly-cover {
+      min-height: 280px;
+      background: linear-gradient(135deg, #d8d0bd, #f3eee3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green);
+      font-size: 5rem
+    }
+
+    .category-btn {
+      border: 1px solid #cbd5cc;
+      color: var(--green);
+      background: #fff;
+      border-radius: 30px;
+      padding: .55rem 1.2rem
+    }
+
+    .category-btn.active,
+    .category-btn:hover {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green)
+    }
+
+    .book-card {
+      height: 100%;
+      border: 1px solid #eee8dc;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: .2s;
+      background: #fff
+    }
+
+    .book-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px #24382a14
+    }
+
+    .book-cover {
+      height: 175px;
+      background: linear-gradient(135deg, #e9e1d1, #f7f4ec);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #718273;
+      font-size: 3rem
+    }
+
+    .book-card .card-body {
+      padding: 1.15rem
+    }
+
+    .book-category {
+      font-size: .78rem;
+      color: #8b6d43
+    }
+
+    .book-author {
+      color: var(--muted);
+      font-size: .9rem
+    }
+
+    .excerpt {
+      font-size: .9rem;
+      line-height: 1.75;
+      color: #59645d
+    }
+
+    .featured {
+      background: var(--deep);
+      color: #fff
+    }
+
+    .featured .section-title {
+      color: #fff
+    }
+
+    .featured-slide {
+      min-height: 300px;
+      background: linear-gradient(90deg, #172d23ee, #172d2380), url('../image/b-s03-2.jpg') center/cover;
+      border-radius: 18px;
+      padding: 3rem
+    }
+
+    .featured-slide h3 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800
+    }
+
+    .carousel-indicators {
+      margin-bottom: -2.5rem
+    }
+
+    .about {
+      background: var(--cream)
+    }
+
+    footer {
+      background: var(--deep);
+      color: #fff;
+      padding: 2rem 0;
+      text-align: center
+    }
+
+    @media(max-width:767px) {
+      .hero {
+        min-height: 360px
+      }
+
+      .hero-content {
+        padding: 3.5rem 1rem
+      }
+
+      .section {
+        padding: 3rem 0
+      }
+
+      .featured-slide {
+        padding: 2rem 1.25rem;
+        min-height: 320px
+      }
+
+      .monthly-cover {
+        min-height: 190px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topline">
+    <div class="container d-flex justify-content-between"><span><i
+          class="bi bi-book-half me-2"></i>日常書屋・在文字裡遇見自己</span><span>一書一世界</span></div>
+  </div>
+  <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-4" href="#home"><i class="bi bi-journal-bookmark-fill me-2"></i>daily.book
+        日常書屋</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="切換導覽"><span
+          class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#monthly">本月選書</a></li>
+          <li class="nav-item"><a class="nav-link" href="#categories">類別選書</a></li>
+          <li class="nav-item"><a class="nav-link" href="#featured">精選推薦</a></li>
+          <li class="nav-item"><a class="nav-link" href="#books">完整書單</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">關於書屋</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <header class="hero" id="home">
+    <div class="container hero-content">
+      <p class="mb-3"><i class="bi bi-stars me-2"></i>READ · REFLECT · DISCOVER</p>
+      <h1>在日常裡，<br>讀見不一樣的世界。</h1>
+      <p class="fs-5 mt-3 mb-4">一本書，一段旅程；讓閱讀陪你遇見更寬廣的自己。</p><a href="#monthly"
+        class="btn btn-light btn-lg me-2">探索本月選書</a><a href="#books" class="btn btn-outline-light btn-lg">逛逛完整書單</a>
+    </div>
+  </header>
+
+  <section class="section monthly" id="monthly">
+    <div class="container">
+      <div class="text-center mb-4">
+        <div class="section-kicker">BOOK OF THE MONTH</div>
+        <h2 class="section-title">探索本月選書</h2>
+        <p class="text-secondary">每個月，留一點時間，與一本好書相遇。</p>
+      </div>
+      <div class="monthly-card row g-0 align-items-center">
+        <div class="col-md-4">
+          <div class="monthly-cover"><i class="bi bi-book"></i></div>
+        </div>
+        <div class="col-md-8 p-4 p-lg-5"><span class="badge text-bg-success mb-3" id="monthlyMonth">本月推薦</span>
+          <h3 class="fw-bold" id="monthlyTitle">在黑暗中相遇</h3>
+          <p class="text-secondary mb-2" id="monthlyMeta">謝哲青｜皇冠文化</p>
+          <p class="lh-lg" id="monthlyExcerpt">也許，我們所有的旅行，都是為了遇見黑暗裡脆弱的自己。</p><a href="#books"
+            class="btn btn-book mt-2">到完整書單尋找這本書</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="text-center mb-4">
+        <div class="section-kicker">CHOOSE YOUR MOOD</div>
+        <h2 class="section-title">依照心情，挑一本書</h2>
+        <p class="text-secondary">旅行、思考，或走進一段故事。</p>
+      </div>
+      <div class="d-flex flex-wrap justify-content-center gap-2" id="categoryFilters"><button
+          class="category-btn active" data-category="全部">全部書籍</button><button class="category-btn"
+          data-category="旅行文學">旅行文學</button><button class="category-btn" data-category="人生哲學">人生哲學</button><button
+          class="category-btn" data-category="情境小說">情境小說</button></div>
+    </div>
+  </section>
+
+  <section class="section featured" id="featured">
+    <div class="container">
+      <div class="text-center mb-4">
+        <div class="section-kicker text-warning">EDITOR'S PICKS</div>
+        <h2 class="section-title">精選推薦</h2>
+        <p class="text-white-50">三本值得慢慢讀、細細品味的作品。</p>
+      </div>
+      <div id="featuredCarousel" class="carousel slide" data-bs-ride="false">
+        <div class="carousel-indicators"><button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="0"
+            class="active" aria-current="true" aria-label="第一本"></button><button type="button"
+            data-bs-target="#featuredCarousel" data-bs-slide-to="1" aria-label="第二本"></button><button type="button"
+            data-bs-target="#featuredCarousel" data-bs-slide-to="2" aria-label="第三本"></button></div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="featured-slide d-flex align-items-center">
+              <div><span class="badge text-bg-light text-success mb-3">精選 01</span>
+                <h3>在黑暗中相遇</h3>
+                <p class="fs-5">謝哲青｜皇冠文化</p>
+                <p class="mb-0">也許，我們所有的旅行，都是為了遇見黑暗裡脆弱的自己。</p>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="featured-slide d-flex align-items-center">
+              <div><span class="badge text-bg-light text-success mb-3">精選 02</span>
+                <h3>哲學的慰藉</h3>
+                <p class="fs-5">艾倫．狄波頓｜先覺</p>
+                <p class="mb-0">六位哲學家的智慧，陪伴我們面對人生六種困境。</p>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="featured-slide d-flex align-items-center">
+              <div><span class="badge text-bg-light text-success mb-3">精選 03</span>
+                <h3>漁港好日</h3>
+                <p class="fs-5">陳玉珠、陳武鎮｜玉山</p>
+                <p class="mb-0">從山海風光、日夜節奏與在地人情，感受寧靜舒壓的漁港生活。</p>
+              </div>
+            </div>
+          </div>
+        </div><button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel"
+          data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span
+            class="visually-hidden">上一張</span></button><button class="carousel-control-next" type="button"
+          data-bs-target="#featuredCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"
+            aria-hidden="true"></span><span class="visually-hidden">下一張</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="books">
+    <div class="container">
+      <div class="text-center mb-4">
+        <div class="section-kicker">OUR BOOKSHELF</div>
+        <h2 class="section-title">日常書單</h2>
+        <p class="text-secondary">目前收錄 13 本選書，搜尋或選擇類別，找到今天想讀的故事。</p>
+      </div>
+      <div class="row justify-content-center mb-4">
+        <div class="col-md-7 col-lg-6">
+          <div class="input-group input-group-lg"><span class="input-group-text bg-white"><i
+                class="bi bi-search"></i></span><input type="search" class="form-control" id="bookSearch"
+              placeholder="搜尋書名、作者或出版社" aria-label="搜尋書籍"></div>
+        </div>
+      </div>
+      <p class="text-center text-secondary" id="resultCount" aria-live="polite"></p>
+      <div class="row g-4" id="bookList"></div>
+      <p class="text-center text-secondary d-none mt-4" id="noResult">找不到符合的書籍，請更換關鍵字或類別。</p>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-md-5">
+          <div class="rounded-4 overflow-hidden"><img src="../image/b-s06.jpg" alt="日常書屋閱讀空間" class="img-fluid w-100"
+              onerror="this.style.display='none'"></div>
+        </div>
+        <div class="col-md-7">
+          <div class="section-kicker">ABOUT DAILY.BOOK</div>
+          <h2 class="section-title">閱讀，同道</h2>
+          <p class="fs-5">一本書，可能是一段旅程，也可能是一面映照自己的鏡子。</p>
+          <p class="lh-lg">日常書屋希望透過旅行文學、人生哲學與情境小說，陪伴每一位讀者在文字中探索世界，也重新認識自己。</p><i
+            class="bi bi-chat-heart fs-2 text-success"></i>
+          <p class="mt-2 mb-0">在閱讀裡相遇，在分享中同行。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="container">
+      <h5 class="fw-bold">daily.book 日常書屋</h5>
+      <p class="mb-1">一書一世界・讓閱讀成為日常</p><small>ally'app 專題報告</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // 書籍資料：依照提供的 13 本書單整理
+    const books = [
+      { id: '001', category: '人生哲學', title: '昨日世界：一個歐洲人的回憶', author: '史蒂芬．茨威格', publisher: '漫遊者文化', excerpt: '用盡生命最後的氣力，寫給世界的遺書' },
+      { id: '002', category: '旅行文學', title: '撒哈拉的故事', author: '三毛', publisher: '皇冠文化', excerpt: '流浪文學的起點，我們愛上三毛的原點' },
+      { id: '003', category: '情境小說', title: '生命清單', author: '羅莉．奈爾森．史皮曼', publisher: '悅知文化', excerpt: '每個人都該擁有屬於自己的生命清單' },
+      { id: '004', category: '人生哲學', title: '在黑暗中相遇', author: '謝哲青', publisher: '皇冠文化', excerpt: '也許，我們所有的旅行，都是為了遇見黑暗裡脆弱的自己' },
+      { id: '005', category: '人生哲學', title: '哲學的慰藉', author: '艾倫．狄波頓', publisher: '先覺', excerpt: '不受歡迎、缺錢、遭遇挫折、被瞧不起、心碎、困頓的哲學心靈良方，六位哲學家的智慧，解決六種人生問題' },
+      { id: '006', category: '情境小說', title: '彼岸之嫁', author: '朱洋熹著、趙永芬譯', publisher: '大塊文化', excerpt: '不甘命運被支配的女子，闖入幽冥，拯救她被侵犯的靈魂' },
+      { id: '007', category: '旅行文學', title: '漁港好日', author: '陳玉珠、陳武鎮', publisher: '玉山', excerpt: '描繪漁港山海風光、日夜節奏與在地人情，呈現人與海洋土地之間的情感，以及寧靜舒壓的漁港生活氛圍' },
+      { id: '008', category: '人生哲學', title: '如是我聞如是我聞：金剛經筆記', author: '蔣勳', publisher: '遠流', excerpt: '和最深的自己對話' },
+      { id: '009', category: '人生哲學', title: '不逃跑的陪伴', author: '楊月娥', publisher: '采實文化', excerpt: '在陪病相伴的路上，如何選擇面對、學會轉念、正向克服，讓自己好好喘息' },
+      { id: '010', category: '人生哲學', title: '追逐日光：一位跨國企業總裁的最後禮物', author: '尤金‧歐凱利', publisher: '商周', excerpt: '為生命最後的 100 天擬定「最勇敢的企畫案」，並成為生命中最棒的時光' },
+      { id: '011', category: '人生哲學', title: '親愛的安德烈', author: '龍應台', publisher: '印刻', excerpt: '我認識了人生裡第一個十八歲的人，他也第一次認識了自己的母親。' },
+      { id: '012', category: '情境小說', title: '失戀33天：小說，或是求生指南', author: '鮑鯨鯨', publisher: '本事', excerpt: '重建人生的33天，現在開始' },
+      { id: '013', category: '情境小說', title: '傲慢與偏見', author: '珍．奧斯汀', publisher: '1894孔雀版', excerpt: '傲慢讓別人無法來愛我，偏見讓我無法去愛別人' }
+    ];
+
+    let selectedCategory = '全部';
+    const bookList = document.getElementById('bookList');
+    const searchInput = document.getElementById('bookSearch');
+
+    // 每月只顯示一本推薦書；月份會依照電腦日期自動更新。
+    // 如需指定每個月份不同書籍，可修改 monthlyPicks 對照表。
+    const monthlyPicks = {
+      1: '昨日世界：一個歐洲人的回憶', 2: '撒哈拉的故事', 3: '生命清單',
+      4: '在黑暗中相遇', 5: '哲學的慰藉', 6: '彼岸之嫁',
+      7: '漁港好日', 8: '如是我聞如是我聞：金剛經筆記', 9: '不逃跑的陪伴',
+      10: '追逐日光：一位跨國企業總裁的最後禮物', 11: '親愛的安德烈',
+      12: '失戀33天：小說，或是求生指南'
+    };
+    const now = new Date();
+    const month = now.getMonth() + 1;
+    const monthlyBook = books.find(book => book.title === monthlyPicks[month]) || books[0];
+    document.getElementById('monthlyMonth').textContent = `${now.getFullYear()} 年 ${month} 月・本月選書`;
+    document.getElementById('monthlyTitle').textContent = monthlyBook.title;
+    document.getElementById('monthlyMeta').textContent = `${monthlyBook.author}｜${monthlyBook.publisher}`;
+    document.getElementById('monthlyExcerpt').textContent = monthlyBook.excerpt;
+
+    function renderBooks() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const filtered = books.filter(book => {
+        const matchCategory = selectedCategory === '全部' || book.category === selectedCategory;
+        const searchable = `${book.title} ${book.author} ${book.publisher} ${book.excerpt} ${book.category}`.toLowerCase();
+        return matchCategory && searchable.includes(keyword);
+      });
+      bookList.innerHTML = filtered.map(book => `
+        <div class="col-sm-6 col-lg-4 col-xl-3">
+          <article class="book-card">
+            <div class="book-cover" aria-hidden="true"><i class="bi bi-book-half"></i></div>
+            <div class="card-body">
+              <span class="book-category">${book.category}・${book.id}</span>
+              <h3 class="h5 fw-bold mt-2">${book.title}</h3>
+              <p class="book-author mb-2">${book.author}｜${book.publisher}</p>
+              <p class="excerpt mb-0">${book.excerpt}</p>
+            </div>
+          </article>
+        </div>`).join('');
+      document.getElementById('resultCount').textContent = `顯示 ${filtered.length} / ${books.length} 本書`;
+      document.getElementById('noResult').classList.toggle('d-none', filtered.length !== 0);
+    }
+
+    document.getElementById('categoryFilters').addEventListener('click', event => {
+      const button = event.target.closest('button[data-category]');
+      if (!button) return;
+      selectedCategory = button.dataset.category;
+      document.querySelectorAll('.category-btn').forEach(item => item.classList.toggle('active', item === button));
+      renderBooks();
+    });
+    searchInput.addEventListener('input', renderBooks);
+    renderBooks();
+  </script>
+</body>
+
+</html>
