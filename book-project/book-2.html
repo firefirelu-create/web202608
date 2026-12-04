@@ -11,207 +11,282 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <!-- Bootstrap Icons 圖示 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <!-- 自訂樣式表 -->
+
+     <!-- 自訂樣式表 -->
     <link rel="stylesheet" href="">
     <style>
-        <!--s06 carousel幻燈片 
-        -->
-        .book-carousel-section
-        {
-        background:
-        #1f2933;
+        body {
+            overflow-x: hidden;
         }
-        body
-        {
-        overflow-x:
-        hidden;
+
+        /* s03 carousel幻燈片 */
+        .book-carousel-section {
+            background: #1f2933;
         }
+
         #bookCarousel,
-        #bookCarousel
-        .carousel-inner,
-        #bookCarousel
-        .carousel-item
-        {
-        width:
-        100%;
-        max-width:
-        100%;
+        #bookCarousel .carousel-inner,
+        #bookCarousel .carousel-item {
+            width: 100%;
+            max-width: 100%;
         }
-        #bookCarousel
-        .carousel-item
-        {
-        overflow:
-        hidden;
+
+        #bookCarousel .carousel-item {
+            overflow: hidden;
         }
-        .book-slide
-        {
-        min-height:
-        520px;
-        background-position:
-        center;
-        background-size:
-        cover;
+
+        .book-slide {
+            min-height: 520px;
+            background-position: center;
+            background-size: cover;
         }
-        .carousel-mask
-        {
-        position:
-        absolute;
-        inset:
-        0;
-        background:
-        rgba(0,
-        0,
-        0,
-        .48);
+
+        .carousel-mask {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.48);
         }
-        .book-caption
-        {
-        position:
-        relative;
-        z-index:
-        2;
-        max-width:
-        760px;
-        padding:
-        5rem
-        3rem;
-        color:
-        #fff;
+
+        .book-caption {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            padding: 5rem 3rem;
+            color: #fff;
         }
-        .book-title
-        {
-        font-size:
-        clamp(2rem,
-        5vw,
-        4rem);
+
+        .book-title {
+            font-size: clamp(2rem, 5vw, 4rem);
         }
-        .book-description
-        {
-        max-width:
-        680px;
+
+        .book-description {
+            max-width: 680px;
         }
-        .book-btn-primary
-        {
-        background:
-        #fff;
-        color:
-        #24382a;
+
+        .book-btn-primary {
+            background: #fff;
+            color: #24382a;
         }
-        .book-btn-outline
-        {
-        border:
-        1px
-        solid
-        #fff;
-        color:
-        #fff;
+
+        .book-btn-outline {
+            border: 1px solid #fff;
+            color: #fff;
         }
-        .section-space
-        {
-        padding:
-        4rem
-        0;
+
+        .section-space {
+            padding: 4rem 0;
         }
-        .book-card
-        img
-        {
-        width:
-        100%;
-        height:
-        260px;
-        object-fit:
-        cover;
-        }
-        .no-result
-        {
-        text-align:
-        center;
-        margin-top:
-        2rem;
-        }
+
         img,
-        .bg-img
-        {
-        max-width:
-        100%;
+        .bg-img {
+            max-width: 100%;
         }
-        .bg-img
-        {
-        background-repeat:
-        no-repeat;
-        background-position:
-        center;
-        background-size:
-        cover;
+
+        .bg-img {
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
         }
-        #s06
-        {
-        min-height:
-        220px;
-        padding:
-        2.5rem
-        0;
-        background:
-        #f6f3eb;
+
+        /* s04 仿：左文右4本書籍排版 */
+        .wild-left-box {
+            position: sticky;
+            top: 120px;
         }
-        #s06
-        .s06-image
-        {
-        width:
-        100%;
-        height:
-        220px;
-        background-position:
-        center;
-        background-size:
-        cover;
-        border-radius:
-        12px;
+
+        .wild-line {
+            width: 2px;
+            height: 56px;
+            background-color: #6b8e23;
+            margin: 14px auto;
         }
-    #s07 .idol-image {
-    width: 100%;
-    max-width: 300px;
-    aspect-ratio: 1;
-    height: auto;
-    border-radius: 50%;
-    }
-    <!--s08 lecture課程介紹 -->
-    #s08 {
-    padding: 2rem 0;
-    }
 
-    #s08 .lecture-image {
-    width: 100%;
-    height: 260px;
-    border-radius: 12px;
-    }
+        .wild-book-card {
+            transition: transform 0.25s ease;
+        }
 
-    @media (max-width: 767.98px) {
-    .book-slide {
-    min-height: 620px;
-    }
+        .wild-book-card:hover {
+            transform: translateY(-4px);
+        }
 
-    .book-caption {
-    padding: 3rem 1.25rem;
-    }
+        .wild-book-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 14px;
+            background-color: #e9ecef;
+        }
 
-    #s08 dl {
-    margin: 0 1rem;
-    }
-    }
+        .wild-book-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c3e2e;
+            margin-top: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .wild-book-title .leaf-icon {
+            color: #6b8e23;
+            margin-right: 8px;
+        }
+
+        .wild-book-title .arrow-icon {
+            color: #6b8e23;
+            font-size: 1rem;
+        }
+
+        .wild-book-desc {
+            color: #4a4a4a;
+            font-size: 0.95rem;
+            line-height: 1.75;
+        }
+
+        /* 右下角懸浮圓圈圈（隨一頁式網站改變位置） */
+        .floating-circle-wrap {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 1050;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .floating-category-menu {
+            background: #ffffff;
+            border: 2px solid #d4a71c;
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+            min-width: 160px;
+        }
+
+        .floating-category-menu .menu-item-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            border: none;
+            background: transparent;
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: #2c3e2e;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .floating-category-menu .menu-item-btn:hover,
+        .floating-category-menu .menu-item-btn.active {
+            background-color: #f3c623;
+            color: #1f2933;
+        }
+
+        .floating-circle-btn {
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(145deg, #ecc22b, #d4a314);
+            color: #1f2933;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .floating-circle-btn:hover {
+            transform: scale(1.06);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+        }
+
+        .floating-circle-btn i {
+            font-size: 1.7rem;
+            color: #3e6b2c;
+            margin-bottom: 4px;
+        }
+
+        /* s06 經營理念 */
+        #s06 {
+            min-height: 220px;
+            padding: 2.5rem 0;
+            background: #f6f3eb;
+        }
+
+        #s06 .s06-image {
+            width: 100%;
+            height: 220px;
+            background-position: center;
+            background-size: cover;
+            border-radius: 12px;
+        }
+
+        /* s07 偶像介紹 */
+        #s07 .idol-image {
+            width: 100%;
+            max-width: 300px;
+            aspect-ratio: 1;
+            height: auto;
+            border-radius: 50%;
+        }
+
+        /* s08 lecture課程介紹 */
+        #s08 {
+            padding: 2rem 0;
+        }
+
+        #s08 .lecture-image {
+            width: 100%;
+            height: 260px;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 991.98px) {
+            .wild-left-box {
+                position: static;
+                margin-bottom: 2rem;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .book-slide {
+                min-height: 620px;
+            }
+
+            .book-caption {
+                padding: 3rem 1.25rem;
+            }
+
+            #s08 dl {
+                margin: 0 1rem;
+            }
+
+            .floating-circle-btn {
+                width: 88px;
+                height: 88px;
+                font-size: 0.8rem;
+            }
+        }
     </style>
 </head>
 
 <body>
     <!-- 頁首與導覽列 -->
     <header class="col-12 mt-3">
-        <!--s01 社群連結-->
+        <!-- s01 社群連結 -->
         <section id="s01" class="bg-body py-xxl-3">
             <div class="container d-flex justify-content-between align-items-center small text-muted">
                 <span><i class="bi bi-book-half me-1"></i>
-                    <a href="#s05">日常讀書會・每月一書
-                    </a></span>
-
+                    <a href="#s05">日常讀書會・每月一書</a>
+                </span>
                 <a href="https://www.facebook.com/?locale=zh_TW" class="text-decoration-none text-primary"
                     aria-label="Facebook">
                     <i class="fa-brands fa-facebook fa-lg"></i>
@@ -219,7 +294,7 @@
             </div>
         </section>
 
-        <!--s02 導覽列 -->
+        <!-- s02 導覽列 -->
         <section id="s02">
             <div class="contain">
                 <nav class="navbar navbar-expand-lg bg-info">
@@ -240,7 +315,7 @@
                                     <a class="nav-link active" aria-current="page" href="#">首頁</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link" disabled href="#">ally' 書架</a>
+                                    <a class="nav-link" href="#s04">ally' 書架</a>
                                 </li>
                                 <li class="nav-item dropdown">
                                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
@@ -252,7 +327,7 @@
                                                 href="https://zh.wikipedia.org/zh-tw/%E8%AB%BE%E8%B2%9D%E7%88%BE%E6%96%87%E5%AD%B8%E7%8D%8E%E5%BE%97%E4%B8%BB%E5%88%97%E8%A1%A8">諾貝爾文學獎</a>
                                         </li>
                                         <li><a class="dropdown-item"
-                                                href="https://www.books.com.tw/activity/world-page/001108/001108table.htm?srsltid=AY6E962Um5teiqQUfULqUkmzIzfT3WQ2ndbLWZYRjfIKNvm9B5nn8Op2">布克獎</a>
+                                                href="https://www.books.com.tw/activity/world-page/001108/001108table.htm">布克獎</a>
                                         </li>
                                         <li>
                                             <hr class="dropdown-divider">
@@ -263,13 +338,14 @@
                                     </ul>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link "
+                                    <a class="nav-link"
                                         href="https://www.family977.com.tw/index.php?route=choice/program_detail&choice_program_id=172">音樂心旅行</a>
                                 </li>
                             </ul>
-                            <form class="d-flex" role="search">
-                                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                                <button class="btn btn-outline-dark" type="submit">Search</button>
+                            <form class="d-flex" role="search" onsubmit="return false;">
+                                <input class="form-control me-2" type="search" id="navSearchInput" placeholder="搜尋書名"
+                                    aria-label="Search">
+                                <button class="btn btn-outline-dark" type="button" id="navSearchBtn">Search</button>
                             </form>
                             <div>
                                 <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#exampleModal">
@@ -277,8 +353,8 @@
                                 </button>
                                 <button type="button" class="btn" data-bs-toggle="modal"
                                     data-bs-target="#loginModalLabel">
-
-                                    <i class="fa-solid fa-right-to-bracket fa-2x"></i>登入</button>
+                                    <i class="fa-solid fa-right-to-bracket fa-2x"></i>登入
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -287,17 +363,16 @@
         </section>
 
         <!-- 註冊讀書會 Modal -->
-        <div class="modal fade " id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
             data-bs-backdrop="static">
             <div class="modal-dialog modal-dialog-centered modal-lg">
-                <div class="modal-content ">
-                    <div class="modal-header ">
+                <div class="modal-content">
+                    <div class="modal-header">
                         <h1 class="modal-title fs-5" id="exampleModalLabel">讀書會</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <div class="modal-body ">
+                    <div class="modal-body">
                         <div class="row justify-content-center">
-
                             <div class="col-6 border-end pe-4">
                                 <div class="mb-3">
                                     <label for="username" class="form-label">我的代表書名</label>
@@ -314,7 +389,6 @@
                                     <div class="invalid-feedback">email不符合規定</div>
                                 </div>
 
-                                <!-- 密碼輸入 -->
                                 <div class="mb-3">
                                     <label for="password" class="form-label">密碼</label>
                                     <input type="password" class="form-control" id="password"
@@ -323,7 +397,6 @@
                                     <div class="invalid-feedback">密碼不符合規定（需6~12個字）</div>
                                 </div>
 
-                                <!-- 確認密碼 -->
                                 <div class="mb-3">
                                     <label for="re_password" class="form-label">確認密碼</label>
                                     <input type="password" class="form-control" id="re_password" placeholder="請再次輸入密碼">
@@ -337,21 +410,21 @@
                                 <h6>維護安全、友善與合法互動環境<br>
                                     1. 尊重與友善：保持禮貌與尊重，禁止暴力威脅、血腥暴力內容、仇恨言論／歧視、霸凌、肉搜或洩漏個資。<br>
                                     2. 禁止商業行為：不推銷、募資、招攬生意或散發廣告文宣。<br>
-                                    3.守法：禁止詐騙、假冒他人、垃圾訊息、販售管制或違禁物品，以及侵害著作權、商標等智慧財產權。<br>
-                                    4.誠實誠心誠意：限制有害錯誤資訊、干擾選舉或未清楚標示的誤導性內容。</h6>
+                                    3. 守法：禁止詐騙、假冒他人、垃圾訊息、販售管制或違禁物品，以及侵害著作權、商標等智慧財產權。<br>
+                                    4. 誠實誠心誠意：限制有害錯誤資訊、干擾選舉或未清楚標示的誤導性內容。</h6>
                             </div>
-                            <!-- switch -->
-                            <div class="mb-3">
+
+                            <div class="mb-3 mt-3">
                                 <label>是否願意接收讀書心得</label>
                                 <div class="form-check form-switch">
                                     <input type="checkbox" class="form-check-input" id="news_switch">
-                                    <label for="news_switch" class="form-check-label">不願意</label>
+                                    <label for="news_switch" class="form-check-label" id="news_label">不願意</label>
                                 </div>
                             </div>
 
-
                             <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" id="cancel_btn">取消</button>
+                                <button type="button" class="btn btn-secondary" id="cancel_btn"
+                                    data-bs-dismiss="modal">取消</button>
                                 <button type="button" class="btn btn-primary" id="ok_btn">確認送出</button>
                             </div>
                         </div>
@@ -394,217 +467,138 @@
             <div id="showmessage"></div>
         </div>
     </header>
-    <main>
 
+    <main>
         <!-- s03：daily.book 書店形象廣告 Carousel -->
         <section id="s03" class="book-carousel-section">
-
             <div id="bookCarousel" class="carousel slide" data-bs-ride="false">
-
-                <!-- 幻燈片指示點 -->
                 <div class="carousel-indicators">
                     <button type="button" data-bs-target="#bookCarousel" data-bs-slide-to="0" class="active"
                         aria-current="true" aria-label="第一張"></button>
-
                     <button type="button" data-bs-target="#bookCarousel" data-bs-slide-to="1" aria-label="第二張"></button>
-
                     <button type="button" data-bs-target="#bookCarousel" data-bs-slide-to="2" aria-label="第三張"></button>
                 </div>
 
-                <!-- carousel幻燈片內容 -->
                 <div class="carousel-inner">
-
                     <!-- 第一張：日常閱讀 -->
                     <div class="carousel-item active book-slide slide-one"
                         style="background-image: url('../image/b-s03-1.jpg');">
-
                         <div class="carousel-mask"></div>
-
                         <div class="carousel-caption book-caption">
-
                             <div class="book-subtitle">
-                                <i class="fa-solid fa-book-open me-2"></i>
-                                2026書店文藝復興
+                                <i class="fa-solid fa-book-open me-2"></i>2026書店文藝復興
                             </div>
                             <h2 class="book-title">
-                                大愛:青春愛讀書<br>
-                                <span>讀書才會知道的事</span>
+                                大愛:青春愛讀書<br><span>讀書才會知道的事</span>
                             </h2>
                             <p class="book-description">
-                                有多久沒進書店呢?<br>
-                                跟著謝哲青的腳步，聽說書人說一本書給你聽
+                                有多久沒進書店呢?<br>跟著謝哲青的腳步，聽說書人說一本書給你聽
                             </p>
-
                             <div class="d-flex flex-wrap gap-3 book-buttons">
-
                                 <a href="#s05" class="btn book-btn-primary">
-                                    <i class="fa-solid fa-book me-2"></i>
-                                    探索本月選書
+                                    <i class="fa-solid fa-book me-2"></i>探索本月選書
                                 </a>
-
                                 <a href="#s06" class="btn book-btn-outline">
-                                    認識日常書屋
-                                    <i class="fa-solid fa-arrow-right ms-2"></i>
+                                    認識日常書屋<i class="fa-solid fa-arrow-right ms-2"></i>
                                 </a>
-
                             </div>
-
                         </div>
                     </div>
-
 
                     <!-- 第二張：旅行文學 -->
                     <div class="carousel-item book-slide slide-two"
                         style="background-image: url('../image/b-s03-2.jpg');">
-
                         <div class="carousel-mask"></div>
-
                         <div class="carousel-caption book-caption">
-
                             <div class="book-subtitle">
-                                <i class="fa-solid fa-earth-americas me-2"></i>
-                                旅行文學｜從閱讀出發
+                                <i class="fa-solid fa-earth-americas me-2"></i>旅行文學｜從閱讀出發
                             </div>
                             <h2 class="book-title">
-                                跟著書本去旅行<br>
-                                <span>在文字裡遇見世界</span>
+                                跟著書本去旅行<br><span>在文字裡遇見世界</span>
                             </h2>
                             <p class="book-description">
-                                從巨河流到大江大海<br>
-                                世界就在那裏
+                                從巨河流到大江大海<br>世界就在那裏
                             </p>
-
                             <div class="d-flex flex-wrap gap-3 book-buttons">
-
-                                <a href="#" class="btn book-btn-primary">
-                                    <i class="fa-solid fa-compass me-2"></i>
-                                    發現旅行文學
+                                <a href="#s04" class="btn book-btn-primary">
+                                    <i class="fa-solid fa-compass me-2"></i>發現旅行文學
                                 </a>
-
-                                <a href="#" class="btn book-btn-outline">
-                                    精選閱讀推薦
-                                    <i class="fa-solid fa-arrow-right ms-2"></i>
+                                <a href="#s04" class="btn book-btn-outline">
+                                    精選閱讀推薦<i class="fa-solid fa-arrow-right ms-2"></i>
                                 </a>
-
                             </div>
-
                         </div>
                     </div>
-
 
                     <!-- 第三張：人生哲學 -->
                     <div class="carousel-item book-slide slide-three"
                         style="background-image: url('../image/b-s03-3.jpg');">
-
                         <div class="carousel-mask"></div>
-
                         <div class="carousel-caption book-caption">
-
                             <div class="book-subtitle">
-                                <i class="fa-solid fa-heart me-2"></i>
-                                人生哲學｜心自由
+                                <i class="fa-solid fa-heart me-2"></i>人生哲學｜心自由
                             </div>
-
                             <h2 class="book-title">
-                                在書中遇見自己<br>
-                                <span>頁頁越美麗</span>
+                                在書中遇見自己<br><span>頁頁越美麗</span>
                             </h2>
-
                             <p class="book-description">
-                                一直都在<br>
-                                奧德賽沒有消失，但丁也不是神話
+                                一直都在<br>奧德賽沒有消失，但丁也不是神話
                             </p>
-
                             <div class="d-flex flex-wrap gap-3 book-buttons">
-
                                 <button type="button" class="btn book-btn-primary" data-bs-toggle="modal"
                                     data-bs-target="#exampleModal">
-                                    <i class="fa-solid fa-users me-2"></i>
-                                    加入讀書會
+                                    <i class="fa-solid fa-users me-2"></i>加入讀書會
                                 </button>
-
                                 <a href="#s07" class="btn book-btn-outline">
-                                    行走的百科全書
-                                    <i class="fa-solid fa-arrow-right ms-2"></i>
+                                    行走的百科全書<i class="fa-solid fa-arrow-right ms-2"></i>
                                 </a>
-
                             </div>
-
                         </div>
                     </div>
                 </div>
 
-                <!-- 上一張 -->
                 <button class="carousel-control-prev" type="button" data-bs-target="#bookCarousel" data-bs-slide="prev">
-
                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-
                     <span class="visually-hidden">Previous</span>
                 </button>
-
-                <!-- 下一張 -->
                 <button class="carousel-control-next" type="button" data-bs-target="#bookCarousel" data-bs-slide="next">
-
                     <span class="carousel-control-next-icon" aria-hidden="true"></span>
-
                     <span class="visually-hidden">Next</span>
                 </button>
-
             </div>
         </section>
 
-
-        <!-- s04 書籍清單 -->
-        <section id="s04" class=" books-section section-space">
+        <!-- s04 書籍清單（仿：左邊說明，右邊 4 本書籍） -->
+        <section id="s04" class="books-section section-space">
             <div class="container">
-                <div class="section-heading text-center">
-                    <h2>讀書會選書</h2>
-                </div>
-
-                <div class="search-area">
-                    <label class="visually-hidden" for="bookSearch">搜尋書名</label>
-                    <div class="search-box">
-                        <i class="bi bi-search"></i>
-                        <input type="search" id="bookSearch" class="form-control" placeholder="搜尋書名，例如：撒哈拉的故事">
+                <div class="row align-items-start g-5">
+                    <!-- 左側說明區 -->
+                    <div class="col-lg-4 text-center">
+                        <div class="wild-left-box">
+                            <p class="fw-bold mb-1" style="color: #2c3e2e;">讀書會正在讀的書</p>
+                            <div class="wild-line"></div>
+                            <h2 class="fw-bold mb-3" style="color: #1f2933;">以書記憶</h2>
+                            <p class="text-secondary lh-lg mb-4">
+                                開卷不只是打開窗<br>
+                                也是看盡千帆看進心中<br>
+                                那個可能的自己
+                            </p>
+                            <div class="input-group input-group-sm mx-auto" style="max-width: 260px;">
+                                <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                                <input type="search" id="bookSearch" class="form-control" placeholder="搜尋書名，例如：撒哈拉">
+                            </div>
+                            <p class="small text-muted mt-2 mb-0" id="searchHint">目前顯示 4 本精選書籍（類別：全部選書）</p>
+                        </div>
                     </div>
-                    <p class="search-hint" id="searchHint">目前共有 8 本選書</p>
+
+                    <!-- 右側 4 本書籍網格（2x2） -->
+                    <div class="col-lg-8">
+                        <div class="row row-cols-1 row-cols-md-2 g-4" id="bookList">
+                            <!-- JavaScript 會將 4 本書籍放在這裡 -->
+                        </div>
+                        <p class="text-center text-muted mt-4 d-none" id="noResult">找不到符合的書籍，請試試其他關鍵字。</p>
+                    </div>
                 </div>
-
-
-<!-- 類別選書 -->
-<div class="category-area text-center my-4">
-    <h4 class="mb-3">依照閱讀興趣選書</h4>
-    <div class="d-flex justify-content-center flex-wrap gap-3">
-
-        <button class="btn btn-outline-success category-btn active"
-            data-category="全部">
-            <i class="bi bi-book-half me-1"></i>全部選書
-        </button>
-
-        <button class="btn btn-outline-success category-btn"
-            data-category="旅行文學">
-            <i class="bi bi-airplane me-1"></i>旅行文學
-        </button>
-
-        <button class="btn btn-outline-success category-btn"
-            data-category="人生哲學">
-            <i class="bi bi-lightbulb me-1"></i>人生哲學
-        </button>
-
-        <button class="btn btn-outline-success category-btn"
-            data-category="情境小說">
-            <i class="bi bi-heart me-1"></i>情境小說
-        </button>
-
-    </div>
-</div>
-
-
-
-                <div class="row g-4" id="bookList">
-                    <!-- JavaScript 會將 8 本書籍放在這裡 -->
-                </div>
-                <p class="no-result d-none" id="noResult">找不到符合的書籍，請試試其他關鍵字。</p>
             </div>
         </section>
 
@@ -623,24 +617,17 @@
                         <p class="text-secondary mb-2">謝哲青｜皇冠文化</p>
                         <p class="lh-lg">也許，我們所有的旅行，都是為了遇見黑暗裡脆弱的自己。</p>
                         <a href="#s05" class="btn book-btn-primary">
-                            <i class="fa-solid fa-book me-2"></i>
-                            探索本月選書
+                            <i class="fa-solid fa-book me-2"></i>探索本月選書
                         </a>
-                        <button type="button" class="btn btn-outline-light" >
-                            <a href="#s04">到完整書單尋找這本書
-                            </a></button>
-
+                        <a href="#s04" class="btn btn-outline-dark ms-2">到完整書單尋找這本書</a>
                     </div>
                 </div>
 
-                <div class="text-center mb-4">
+                <div class="text-center mb-4 mt-4">
                     <div class="section-kicker">月月思想起</div>
                     <h2 class="section-title">探索本月選書</h2>
-                    <p class="text-secondary">一月芳歲|八月未央品桂花香|十二月星回<br>
-                        用書寫下歲月流轉</p>
+                    <p class="text-secondary">一月芳歲|八月未央品桂花香|十二月星回<br>用書寫下歲月流轉</p>
                 </div>
-
-
             </div>
         </section>
 
@@ -649,7 +636,7 @@
             <div class="container">
                 <div class="row align-items-center g-4">
                     <div class="col-md-5">
-                        <div class="s06-image" style="background-image:url(../image/b-s06.jpg);"></div>
+                        <div class="s06-image" style="background-image:url('../image/b-s06.jpg');"></div>
                     </div>
                     <div class="col-md-7">
                         <p class="eyebrow">說書屋簡介</p>
@@ -661,7 +648,7 @@
             </div>
         </section>
 
-        <!--s07 團隊介紹/偶像介紹-->
+        <!-- s07 團隊介紹/偶像介紹 -->
         <section id="s07">
             <div class="display-3 text-bg-dark fw-500 text-center my-3">行走的百科全書</div>
             <div class="container">
@@ -671,25 +658,22 @@
                             style="background-image: url('../image/b-s07.jpg');"></div>
                     </div>
                     <div class="col-md-8">
-                            <div class="h2 text-danger fw-500 text-cinter">謝哲青
-                            </div>
-                            <p>
-                                是一名台灣作家、電視主持人、旅行家。畢業於高雄市立左營高級中學、義守大學應用英語學系，而後於英國倫敦大學亞非學院修得考古學暨藝術史碩士學位。精通漢語、閩南話、英語、日語、拉丁文；此外，在就讀大學時曾修習德語，但根據謝哲青本人在自行經營的YouTube頻道《小青書》裡的說法，他已將德語幾乎給全數忘記。<br>
-
-                                長期推動閱讀與藝術文化活動，並擔任國內各大型藝術文物展策展顧問、畫廊協會榮譽顧問。所著《歐遊情書》中『讀信的藍衣女子』一文，被選為國小五年級上學期「國語」課文、《走在夢想的路上》一書為2015年百大高中職閱讀推薦書籍，《鈔寫浪漫》獲得第40屆金鼎獎優良出版品推薦。<br>
-
-                            </p>
+                        <div class="h2 text-danger fw-500">謝哲青</div>
+                        <p>
+                            是一名台灣作家、電視主持人、旅行家。畢業於高雄市立左營高級中學、義守大學應用英語學系，而後於英國倫敦大學亞非學院修得考古學暨藝術史碩士學位。精通漢語、閩南話、英語、日語、拉丁文；此外，在就讀大學時曾修習德語，但根據謝哲青本人在自行經營的YouTube頻道《小青書》裡的說法，他已將德語幾乎給全數忘記。<br>
+                            長期推動閱讀與藝術文化活動，並擔任國內各大型藝術文物展策展顧問、畫廊協會榮譽顧問。所著《歐遊情書》中『讀信的藍衣女子』一文，被選為國小五年級上學期「國語」課文、《走在夢想的路上》一書為2015年百大高中職閱讀推薦書籍，《鈔寫浪漫》獲得第40屆金鼎獎優良出版品推薦。<br>
+                        </p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!--s08 課程介紹/講座資訊-->
+        <!-- s08 課程介紹/講座資訊 -->
         <section id="s08">
             <div class="container">
-                <div class="row  g-4 align-items-end mt-3">
+                <div class="row g-4 align-items-end mt-3">
                     <div class="col-md-5 mb-4 order-md-2">
-                        <div class="bg-img lecture-image" style="background-image:url(../image/b-s08.jpg);"></div>
+                        <div class="bg-img lecture-image" style="background-image:url('../image/b-s08.jpg');"></div>
                     </div>
                     <div class="col-md-7 order-md-1">
                         <dl class="row mb-0">
@@ -713,7 +697,6 @@
                                 為什麼偏偏是這一本，而不是另外一本？
                                 李惠貞說：「因為你的選書就是反映你這個人。」
                                 你選擇的書，可能藏著自己的焦慮、渴望與夢想。原來，從選書的那一刻起，我們就已經開始探索自己。</dd>
-
                         </dl>
                     </div>
                 </div>
@@ -737,8 +720,7 @@
                             <dd class="col-sm-9">綠4(含延)、23、82(含延)、555路公車至【綠美圖(中科路)】。
                                 搭乘88、525路公車至【經貿經貿七路口】站下車，沿經貿路二段至經貿七路口步行約350公尺即抵達臺中市立圖書館。
                                 搭乘6、54、61、108、500、850路公車至【中清同榮路口】或【貿易三村(中清路)】下車，沿經貿七路步行約650公尺。
-                                搭乘8、157(含延)、529路公車，至【會展中心(會議中心)】下車，沿中科路往經貿七路方向步行約400公尺。</a>
-
+                                搭乘8、157(含延)、529路公車，至【會展中心(會議中心)】下車，沿中科路往經貿七路方向步行約400公尺。
                             </dd>
                             <dt class="col-sm-3">捷運：</dt>
                             <dd class="col-sm-9">搭乘捷運綠線於文華高中站下車，出站至【捷運文華高中站(文心路) 】公車站轉乘555路公車，至【綠美圖(中科路)】站下車即抵達臺中市立圖書館。
@@ -748,8 +730,7 @@
                             </dd>
                             <dt class="col-sm-3">自行開車</dt>
                             <dd class="col-sm-9">國道一號：
-                                由中山高速公路／國道一號174公里處， 下中清交流道至中清路往臺中市區方向，直行約700公尺於經貿七路右轉，直行約400公尺後即抵達臺中綠美圖停車場入口。
-
+                                由中山高速公路／國道一號174公里處，下中清交流道至中清路往臺中市區方向，直行約700公尺於經貿七路右轉，直行約400公尺後即抵達臺中綠美圖停車場入口。
                                 快官霧峰線74號：
                                 烏日往東潭子方向，於13北屯一出口下交流道後，至中科路右轉，直行約至中科路及經貿七路口即抵達臺中綠美圖停車場入口。
                                 太平往西西屯方向，於14北屯二出口下交流道後，環中路直行至中清路左轉往臺中市區方向，直行約700公尺於經貿七路右轉，直行約400公尺後即抵達臺中綠美圖停車場入口。</dd>
@@ -758,33 +739,207 @@
                 </div>
             </div>
         </section>
-
     </main>
 
     <!-- FOOTER：書店頁尾 -->
-    <div class="col-12 mt-3">
-        <footer>
+    <div class="col-12 mt-4">
+        <footer class="bg-light text-center py-4 border-top">
             <h6>日常選書店 daily.books</h6>
             <h6>一書一世界:from ally'app專題報告@2027/2/2</h6>
-
             <a href="https://junlearning.com/bookclub/"><span>參考學習:瓦基的職場支援讀書會</span></a>
-
         </footer>
     </div>
 
+    <!-- 右下角懸浮圓圈圈：隨一頁式網站捲動跟隨（取代原本的類別選書區塊） -->
+    <div class="floating-circle-wrap" id="floatingCircleWrap">
+        <!-- 點擊圓圈後展開的分類小選單 -->
+        <div class="floating-category-menu d-none" id="floatingCategoryMenu">
+            <button type="button" class="menu-item-btn active" data-category="全部">
+                <i class="bi bi-book-half me-1"></i>全部選書
+            </button>
+            <button type="button" class="menu-item-btn" data-category="旅行文學">
+                <i class="bi bi-airplane me-1"></i>旅行文學
+            </button>
+            <button type="button" class="menu-item-btn" data-category="人生哲學">
+                <i class="bi bi-lightbulb me-1"></i>人生哲學
+            </button>
+            <button type="button" class="menu-item-btn" data-category="情境小說">
+                <i class="bi bi-heart me-1"></i>情境小說
+            </button>
+        </div>
 
+        <!-- 黃色圓圈圈主按鈕 -->
+        <button type="button" class="floating-circle-btn" id="floatingCircleBtn" title="切換選書分類">
+            <i class="bi bi-book-half"></i>
+            <span id="floatingCircleText">全部選書 →</span>
+        </button>
+    </div>
 
-
-
-    <!-- Bootstrap JS：保留原本設定 -->
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- jQuery：若其他程式有使用，仍可保留 -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <script>
+        // ==========================================
+        // 1. 書籍資料（初學者可直接修改這裡的文字與圖片）
+        // ==========================================
+        const books = [
+            {
+                title: "昨日世界：一個歐洲人的回憶",
+                category: "人生哲學",
+                icon: "fa-solid fa-seedling",
+                image: "../image/b-s04-1.jpg",
+                desc: "三毛筆下的沙漠生活日常，在荒涼與炙熱之中，寫出對生命與自由最真摯的熱愛。"
+            },
+            {
+                title: "撒哈拉的故事",
+                category: "旅行文學",
+                icon: "fa-solid fa-seedling",
+                image: "../image/b-s04-2.jpg",
+                desc: "流浪文學的起點，我們愛上三毛的原點。"
+            },
+            {
+                title: "生命清單",
+                category: "情境小說",
+                icon: "fa-solid fa-leaf",
+                image: "../image/b-s04-3.jpg",
+                desc: "每個人都該擁有屬於自己的生命清單。"
+            },
+            {
+                title: "在黑暗中相遇",
+                category: "人生哲學",
+                icon: "fa-solid fa-leaf",
+                image: "../image/b-s03-1.jpg",
+                desc: "也許，我們所有的旅行，都是為了遇見黑暗裡脆弱的自己。"
+            },
+            {
+                title: "哲學的慰藉",
+                category: "人生哲學",
+                icon: "fa-solid fa-spa",
+                image: "../image/b-s03-3.jpg",
+                desc: "不受歡迎、缺錢、遭遇挫折、被瞧不起、心碎、困頓的哲學心靈良方，六位哲學家的智慧，解決六種人生問題。"
+            },
+            {
+                title: "彼岸之嫁",
+                category: "情境小說",
+                icon: "fa-solid fa-feather",
+                image: "../image/b-s04-4.jpg",
+                desc: "不甘命運被支配的女子，闖入幽冥，拯救她被侵犯的靈魂。"
+            },
+            {
+                title: "漁港好日",
+                category: "旅行文學",
+                icon: "fa-solid fa-leaf",
+                image: "../image/b-s03-2.jpg",
+                desc: "描繪漁港山海風光、日夜節奏與在地人情，呈現人與海洋土地之間的情感，以及寧靜舒壓的漁港生活氛圍。"
+            },
+            
+        ];
+
+        let currentCategory = "全部";
+
+        // ==========================================
+        // 2. 將 4 本書籍渲染到右側（仿 2x2 排版）
+        // ==========================================
+        function renderBooks() {
+            const bookList = document.getElementById("bookList");
+            const noResult = document.getElementById("noResult");
+            const searchHint = document.getElementById("searchHint");
+            const keyword = document.getElementById("bookSearch").value.trim().toLowerCase();
+
+            // 篩選符合「分類」與「搜尋關鍵字」的書籍，最多顯示 4 本
+            const filtered = books.filter(function (book) {
+                const matchCategory = (currentCategory === "全部" || book.category === currentCategory);
+                const matchKeyword = book.title.toLowerCase().includes(keyword) || book.desc.toLowerCase().includes(keyword);
+                return matchCategory && matchKeyword;
+            }).slice(0, 4);
+
+            bookList.innerHTML = "";
+
+            if (filtered.length === 0) {
+                noResult.classList.remove("d-none");
+                searchHint.textContent = "目前顯示 0 本書籍";
+                return;
+            }
+
+            noResult.classList.add("d-none");
+            const labelName = currentCategory === "全部" ? "全部選書" : currentCategory;
+            searchHint.textContent = `目前顯示 ${filtered.length} 本精選書籍（類別：${labelName}）`;
+
+            filtered.forEach(function (book) {
+                const col = document.createElement("div");
+                col.className = "col";
+                col.innerHTML = `
+                    <div class="wild-book-card h-100">
+                        <img src="${book.image}" alt="${book.title}" class="wild-book-img"
+                             onerror="this.src='https://placehold.co/600x400/e8efe6/385c42?text=${encodeURIComponent(book.title)}'">
+                        <div class="wild-book-title">
+                            <span><i class="${book.icon} leaf-icon"></i>${book.title}</span>
+                            <i class="bi bi-arrow-right arrow-icon"></i>
+                        </div>
+                        <p class="wild-book-desc mb-0">${book.desc}</p>
+                    </div>
+                `;
+                bookList.appendChild(col);
+            });
+        }
+
+        // ==========================================
+        // 3. 右下角懸浮圓圈圈（點擊開關選單 + 切換分類）
+        // ==========================================
+        const floatingCircleBtn = document.getElementById("floatingCircleBtn");
+        const floatingCategoryMenu = document.getElementById("floatingCategoryMenu");
+        const floatingCircleText = document.getElementById("floatingCircleText");
+        const menuButtons = document.querySelectorAll(".menu-item-btn");
+        const bookSearch = document.getElementById("bookSearch");
+
+        // 點擊圓圈圈：展開或收合分類選單，並捲動到書籍區
+        if (floatingCircleBtn && floatingCategoryMenu) {
+            floatingCircleBtn.addEventListener("click", function () {
+                floatingCategoryMenu.classList.toggle("d-none");
+            });
+        }
+
+        // 點擊選單內的分類按鈕
+        menuButtons.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                menuButtons.forEach(b => b.classList.remove("active"));
+                this.classList.add("active");
+
+                currentCategory = this.getAttribute("data-category");
+                floatingCircleText.textContent = (currentCategory === "全部" ? "全部選書" : currentCategory) + " →";
+                floatingCategoryMenu.classList.add("d-none");
+
+                // 切換分類時清除搜尋關鍵字，確保分類與「全部」一定會重新顯示完整結果
+                if (bookSearch) {
+                    bookSearch.value = "";
+                }
+
+                renderBooks();
+                // 自動平滑捲動到 s04 書單區
+                document.getElementById("s04").scrollIntoView({ behavior: "smooth" });
+            });
+        });
+
+        // 搜尋框即時篩選
+        document.getElementById("bookSearch").addEventListener("input", renderBooks);
+        document.getElementById("navSearchBtn").addEventListener("click", function () {
+            document.getElementById("bookSearch").value = document.getElementById("navSearchInput").value;
+            renderBooks();
+            document.getElementById("s04").scrollIntoView({ behavior: "smooth" });
+        });
+
+        // 頁面載入時先顯示 4 本書
+        renderBooks();
+
+        // ==========================================
+        // 4. 原本的註冊表單密碼驗證邏輯
+        // ==========================================
         const passwordInput = document.getElementById('password');
         const rePasswordInput = document.getElementById('re_password');
+        const newsSwitch = document.getElementById('news_switch');
+        const newsLabel = document.getElementById('news_label');
 
         passwordInput.addEventListener('input', function () {
             const val = this.value;
@@ -795,169 +950,22 @@
                 this.classList.remove('is-valid');
                 this.classList.add('is-invalid');
             }
-            // 當主密碼變動時，如果確認密碼已有輸入，也重新檢查一次
-            if (rePasswordInput.value.length > 0) {
-                checkRePassword();
-            }
         });
 
-        // 2. 驗證確認密碼是否與密碼相同
-        function checkRePassword() {
-            if (rePasswordInput.value === passwordInput.value && rePasswordInput.value !== '') {
-                rePasswordInput.classList.remove('is-invalid');
-                rePasswordInput.classList.add('is-valid');
+        rePasswordInput.addEventListener('input', function () {
+            if (this.value === passwordInput.value && this.value !== '') {
+                this.classList.remove('is-invalid');
+                this.classList.add('is-valid');
             } else {
-                rePasswordInput.classList.remove('is-valid');
-                rePasswordInput.classList.add('is-invalid');
-            }
-        }
-
-        rePasswordInput.addEventListener('input', checkRePassword);
-
-        let flag_username = false;
-        let flag_email = false;
-        let flag_password = false;
-        let flag_re_password = false;
-
-        //監聽 #username
-        $("#username").on("input", function () {
-            if ($(this).val().length > 0 && $(this).val().length < 12) {
-                $(this).removeClass("is-invalid");
-                $(this).addClass("is-valid");
-                flag_username = true;
-            } else {
-                $(this).removeClass("is-valid");
-                $(this).addClass("is-invalid");
-                flag_username = false;
+                this.classList.remove('is-valid');
+                this.classList.add('is-invalid');
             }
         });
 
-        //監聽 #Email
-        $("#email").on("input", function () {
-            const email = $(this).val();
-            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (emailPattern.test(email)) {
-                $(this).removeClass("is-invalid");
-                $(this).addClass("is-valid");
-                flag_email = true;
-            } else {
-                $(this).removeClass("is-valid");
-                $(this).addClass("is-invalid");
-                flag_email = false;
-            }
+        newsSwitch.addEventListener('change', function () {
+            newsLabel.textContent = this.checked ? '願意' : '不願意';
         });
-
-        passwordInput.addEventListener("input", function () {
-            flag_password = this.value.length >= 6 && this.value.length <= 12;
-        });
-
-        rePasswordInput.addEventListener("input", function () {
-            flag_re_password = this.value !== "" && this.value === passwordInput.value;
-        });
-
-        //監聽 switch #news_switch
-        $("#news_switch").on("change", function () {
-            if ($(this).is(":checked")) {
-                $(this).next("label").text("願意");
-            } else {
-                $(this).next("label").text("不願意");
-            }
-        });
-
-        //監聽#ok_btn
-        $("#ok_btn").on("click", function () {
-            if (flag_username && flag_email && flag_password && flag_re_password) {
-                $("#message").removeClass("d-none");
-                const username = $("#username").val();
-                const email = $("#email").val();
-                const news = $("#news_switch").is(":checked") ? "願意" : "不願意";
-                let strHTML = `
-                        <div class="h2">姓名: ${username}</div>                        
-                        <div class="h2">Email: ${email}</div>                                    
-                        <div class="h2">是否願意接收到通知: ${news}</div>
-                        `;
-                $("#showmessage").html(strHTML);
-                bootstrap.Modal.getInstance(document.getElementById("exampleModal"))?.hide();
-            } else {
-                Swal.fire({
-                    title: "欄位有錯誤!",
-                    text: "欄位有錯誤，請修正!",
-                    icon: "error"
-                });
-            }
-
-        });
-
-        //監聽 #cancel_btn
-        $("#cancel_btn").on("click", function () {
-            $("#username").val("");
-            $("#email").val("");
-            $("#password").val("");
-            $("#re_password").val("");
-            $("#news_switch").prop("checked", false);
-            $("#news_switch").next("label").text("不願意");
-            $(".form-control").removeClass("is-valid is-invalid");
-            flag_username = false;
-            flag_email = false;
-            flag_password = false;
-            flag_re_password = false;
-            bootstrap.Modal.getInstance(document.getElementById("exampleModal"))?.hide();
-        });
-
-        $("#loginForm").on("submit", function (event) {
-            event.preventDefault();
-            Swal.fire({
-                title: "登入資料已送出",
-                text: "此為前端示範頁面，尚未連接後端帳號系統。",
-                icon: "info"
-            });
-        });
-
-        const books = [
-            { title: "撒哈拉的故事", category: "旅行文學", image: "../image/b3.jpg", description: "流浪文學的起點" },
-            { title: "昨日世界：一個歐洲人的回憶", category: "人生哲學", image: "../image/b2.jpg", description: "用盡生命最後的氣力，寫給世界的遺書" },
-            { title: "小王子", category: "哲理童話", image: "../image/book-1.avif", description: "最純真的大人世界寓言" },
-            { title: "追風箏的孩子", category: "成長小說", image: "../image/book-2.avif", description: "友情、救贖與勇氣" },
-            { title: "牧羊少年奇幻之旅", category: "勵志小說", image: "../image/book-3.avif", description: "跟隨夢想尋找真正的寶藏" },
-            { title: "山茶花文具店", category: "療癒小說", image: "../image/book-4.avif", description: "替他人寫下未說出口的話" },
-            { title: "解憂雜貨店", category: "療癒小說", image: "../image/book-5.avif", description: "為煩惱的人送上一封回信" },
-            { title: "人間失格", category: "經典小說", image: "../image/book-6.avif", description: "孤獨與自我認同的思考" }
-        ];
-
-        function renderBooks(keyword = "") {
-            const normalizedKeyword = keyword.trim().toLowerCase();
-            const filteredBooks = books.filter((book) =>
-                `${book.title} ${book.category} ${book.description}`.toLowerCase().includes(normalizedKeyword)
-            );
-
-            $("#bookList").html(filteredBooks.map((book) => `
-                <div class="col-md-6 col-lg-3">
-                    <article class="card h-100 book-card">
-                        <img src="${book.image}" class="card-img-top" alt="${book.title}" loading="lazy">
-                        <div class="card-body">
-                            <span class="badge text-bg-secondary">${book.category}</span>
-                            <h3 class="h5 mt-2">${book.title}</h3>
-                            <p class="card-text">${book.description}</p>
-                        </div>
-                    </article>
-                </div>
-            `).join(""));
-
-            $("#noResult").toggleClass("d-none", filteredBooks.length !== 0);
-            $("#searchHint").text(normalizedKeyword
-                ? `找到 ${filteredBooks.length} 本符合的選書`
-                : `目前共有 ${books.length} 本選書`);
-        }
-
-        $("#bookSearch").on("input", function () {
-            renderBooks($(this).val());
-        });
-
-        renderBooks();
     </script>
-
-
-
 </body>
 
 </html>
